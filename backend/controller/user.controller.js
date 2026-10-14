@@ -1,6 +1,7 @@
 const { validationResult } = require("express-validator")
 const userModel = require("../models/user.model")
 const userService = require("../services/user.service")
+const blackListTokenModel = require("../models/blackListToken.model")
 
 async function registerUser(req,res){
     const error = validationResult(req)
@@ -72,8 +73,23 @@ async function getUserProfile(req,res){
     })
 }
 
+async function logoutUser(req,res){
+    const token = req.cookies.token || req.headers.authorization.split(' ')[ 1 ]
+
+    await blackListTokenModel.create({
+        token
+    })
+
+    res.clearCookie('token')
+
+    res.status(200).json({
+        message : "Logout Successful"
+    })
+}
+
 module.exports = {
     registerUser,
     logInUser,
-    getUserProfile
+    getUserProfile,
+    logoutUser
 }
