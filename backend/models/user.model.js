@@ -40,7 +40,7 @@ userSchema.methods.comparePassword = async function(password){
 }
 
 userSchema.statics.hashPassword = async function(password){
-    return bcrypt.hash(password,13)
+    return await bcrypt.hash(password,13)
 }
 
 const userModel = mongoose.model("user",userSchema)
