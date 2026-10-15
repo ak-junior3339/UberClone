@@ -79,4 +79,9 @@ async function loginCaptain(req,res){
     })
 }
 
-module.exports = {registerCaptain,loginCaptain}
+async function captainProfile(req,res){
+    return res.status(200).json({
+        captian : req.captain
+    })
+}
+module.exports = {registerCaptain,loginCaptain,captainProfile}
