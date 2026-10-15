@@ -44,4 +44,39 @@ async function registerCaptain(req,res){
 
 }
 
-module.exports = {registerCaptain}
+async function loginCaptain(req,res){
+    const error = validationResult(req)
+    if(!error.isEmpty()){
+        res.status(400).json({error : error.array()})
+    }
+
+    const {email,password} = req.body
+
+    const captain = await captainModel.findOne({email}).select('+password')
+
+    if(!captain){
+        return res.status(401).json({
+            message : "Unauthorized"
+        })
+    }
+
+    const isValidCaptain = await captain.comparePasswords(password)
+
+    if(!isValidCaptain){
+        return res.status(401).jsin({
+            message : "Credentials Do not Match"
+        })
+    }
+
+    const token = captain.generateAuthToken()
+
+    res.cookie("token",token)
+
+    res.status(200).json({
+        message : "Login Succesful",
+        token,
+        captain
+    })
+}
+
+module.exports = {registerCaptain,loginCaptain}
