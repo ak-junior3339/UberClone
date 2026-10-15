@@ -3,6 +3,7 @@ const cookieParser = require("cookie-parser")
 const cors = require("cors")
 const connectDB= require("./db/db")
 const userRoutes = require("./routes/user.routes")
+const captainRoutes = require("./routes/captain.routes")
 
 const app = express()
 connectDB()
@@ -16,6 +17,7 @@ app.get("/",(req,res)=>{
     res.send("Hello World")
 })
 app.use("/user",userRoutes)
+app.use('/captain',captainRoutes)
 
 module.exports = app
 
