@@ -22,4 +22,5 @@ router.post('/login',[
 
 router.get('/profile',authMiddleware.authCaptain,captainController.captainProfile)
 
+router.get('/logout',authMiddleware.authCaptain,captainController.logoutCaptain)
 module.exports = router
