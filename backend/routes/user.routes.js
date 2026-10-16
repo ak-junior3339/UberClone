@@ -1,3 +1,6 @@
+/**
+ * user routes
+ */
 const express = require("express")
 const userController = require("../controller/user.controller")
 const { body } = require("express-validator")
