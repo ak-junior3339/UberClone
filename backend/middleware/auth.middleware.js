@@ -40,6 +40,14 @@ async function authCaptain(req,res,next){
         })
     }
 
+    const isBlackListed = await blackListTokenModel.findOne({token : token})
+
+    if (isBlackListed){
+        return res.status(401).json({
+            message : "Unauthorized"
+        })
+    }
+
     try{
         const decoded = jwt.verify(token,process.env.JWT_SECRET)
         const captain = await captainModel.findById(decoded._id)
