@@ -72,7 +72,7 @@ const CaptainLogin = () => {
           to='/login'
           className='bg-[#10b461] flex items-center justify-center text-white font-semibold mb-5 rounded-lg px-4 py-2 w-full text-lg'
         >
-          Sign in as User
+          Sign In as User
         </Link>
       </div>
     </div>
