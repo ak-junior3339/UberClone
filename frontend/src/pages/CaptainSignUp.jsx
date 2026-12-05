@@ -1,11 +1,14 @@
-import React, { useState } from 'react'
+import React, { useState , useContext} from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
+import { CaptainDataContext } from '../context/CaptainContext'
+import axios from 'axios'
+
 
 const CaptainSignup = () => {
 
   const navigate = useNavigate()
-
+  const { captain, setCaptain } = useContext(CaptainDataContext)
   const [ email, setEmail ] = useState('')
   const [ password, setPassword ] = useState('')
   const [ firstName, setFirstName ] = useState('')
@@ -36,7 +39,13 @@ const CaptainSignup = () => {
         vehicleType: vehicleType
       }
     }
-
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/captain/register`, captainData)
+    if (response.status === 201) {
+      const data = response.data;
+      setCaptain(data.captain);
+      localStorage.setItem('token', data.token);
+      navigate('/captain-home')
+    }
     setEmail('')
     setFirstName('')
     setLastName('')
@@ -147,9 +156,9 @@ const CaptainSignup = () => {
               }}
             >
               <option value="" disabled>Select Vehicle Type</option>
-              <option value="car">Car</option>
-              <option value="auto">Auto</option>
-              <option value="moto">Moto</option>
+              <option value="Car">Car</option>
+              <option value="Auto">Auto</option>
+              <option value="MotorCycle">MotorCycle</option>
             </select>
           </div>
 
