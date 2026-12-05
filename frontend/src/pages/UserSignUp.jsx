@@ -1,5 +1,7 @@
 import React, { useState, useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import {UserDataContext} from '../context/UserContext'
 
 
 
@@ -13,6 +15,7 @@ const UserSignup = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const navigate = useNavigate()
+  const { user, setUser } = useContext(UserDataContext)
 
   const submitHandler = async (e) => {
     e.preventDefault()
@@ -21,7 +24,6 @@ const UserSignup = () => {
       return; 
     }
 
-    
     setErrorMessage('');
     const newUser = {
       fullname: {
@@ -32,7 +34,14 @@ const UserSignup = () => {
       password: password
     }
 
-    console.log(newUser)
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/user/register`, newUser)
+    
+    if (response.status === 201) {
+      const data = response.data;
+      setUser(data.user);
+      localStorage.setItem('token', data.token);
+      navigate('/home')
+    }
     setEmail('')
     setFirstName('')
     setLastName('')
