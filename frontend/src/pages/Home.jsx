@@ -1,8 +1,75 @@
-import React from 'react'
+import React,{useState} from 'react'
+import {useGSAP} from '@gsap/react'
+import gsap from 'gsap'
+import { useRef } from 'react'
+import 'remixicon/fonts/remixicon.css'
+import LocationSearchPanel from '../components/locationSearchPanel'
 
 const Home = () => {
+  const [pickup,setPickup] = useState('')
+  const [destination,setDestination] = useState('')
+  const [panelOpen,setPanelOpen] = useState(false)
+
+  const panelRef = useRef(null)
+  const panelCloseRef = useRef(null)
+
+  const submitHandler = (e) => {
+    e.preventDefault()
+  } 
+
+  useGSAP(() => {
+    if(panelOpen){
+      gsap.to(panelRef.current,
+        {height:'70%',padding:20,duration:0.5})
+      gsap.to(panelCloseRef.current,
+        {opacity:1,duration:0.5})
+    }else{
+      gsap.to(panelRef.current,
+        {height:'0%',padding:0,duration:0.5})
+      gsap.to(panelCloseRef.current,
+        {opacity:0,duration:0.5})
+    }
+  },[panelOpen])
   return (
-    <div>Home</div>
+    <div className='h-screen relative'>
+      <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
+      <div className='w-screen h-screen '>
+        <img className='h-full w-full object-cover' src='https://miro.medium.com/v2/resize:fit:1400/0*GnULEr8fnY9RudZU'/>
+      </div>
+      <div className='flex flex-col justify-end h-screen absolute top-0 w-full'>
+        <div className='h-[30%] p-6 bg-white relative '>
+          <h5 ref={panelCloseRef} onClick={()=>{
+            setPanelOpen(false)
+          }} className='absolute top-3 opacity-0 right-3 text-3xl'>
+            <i className="ri-arrow-down-s-line"></i>
+          </h5>
+          <h4 className='text-2xl font-semibold'>Find Trip</h4>
+          <form onSubmit={(e) => {
+            submitHandler(e)
+          }} >
+            <div className='line absolute h-16 w-1 top-[45%] left-[10%] bg-gray-600 rounded-full'></div>
+            <input 
+            onClick={() => setPanelOpen(true)}
+            value = {pickup}
+            onChange={(e) => setPickup(e.target.value)}
+            className='bg-[#eee] px-8 py-2 text-lg rounded-lg w-full mt-5' 
+            type="text" 
+            placeholder='Enter Pickup Location' />
+            <input 
+            onClick={() => setPanelOpen(true)}
+            value = {destination}
+            onChange={(e) => setDestination(e.target.value)}
+            className='bg-[#eee] px-8 py-2 text-lg rounded-lg w-full mt-3' 
+            type="text" 
+            placeholder='Enter Drop Location' />
+            {/* <button>Find Trip</button> */}
+          </form>
+        </div>
+        <div ref={panelRef} className='bg-white h-0'> 
+          <LocationSearchPanel />
+        </div>
+      </div>
+    </div>
   )
 }
 
