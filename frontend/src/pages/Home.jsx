@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import 'remixicon/fonts/remixicon.css'
 import LocationSearchPanel from '../components/LocationSearchPanel'
 import VehiclePanel from '../components/VehiclePanel'
-import ConfirmRide from '../context/ConfirmRide'
+import ConfirmRide from '../components/ConfirmRide'
 
 
 const Home = () => {
