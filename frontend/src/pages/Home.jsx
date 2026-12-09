@@ -7,6 +7,7 @@ import LocationSearchPanel from '../components/LocationSearchPanel'
 import VehiclePanel from '../components/VehiclePanel'
 import ConfirmRide from '../components/ConfirmRide'
 import LookingForDriver from '../components/LookingForDriver'
+import WaitngForDriver from '../components/WaitngForDriver'
 
 
 const Home = () => {
@@ -21,6 +22,8 @@ const Home = () => {
   const confirmRidePanelRef = useRef(null)
   const [vehicleFound,setVehicleFound] = useState(false)
   const vehicleFoundRef = useRef(null)
+  const [waitingForDriver,setWaitingForDriver] = useState(false)
+  const waitingForDriverRef = useRef(null)
 
   const submitHandler = (e) => {
     e.preventDefault()
@@ -68,6 +71,16 @@ const Home = () => {
     }
   },[vehicleFound])
 
+  useGSAP(() => {
+    if(waitingForDriver){
+      gsap.to(waitingForDriverRef.current,
+        {y:0,duration:0.5})
+    }else{
+      gsap.to(waitingForDriverRef.current,
+        {y:'100%',duration:0.5})
+    }
+  },[waitingForDriver])
+
   return (
     <div className='h-screen relative overflow-hidden'>
       <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
@@ -114,6 +127,9 @@ const Home = () => {
         </div>
         <div ref={vehicleFoundRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
           <LookingForDriver />
+        </div> 
+        <div ref={waitingForDriverRef} className='fixed w-full bottom-0 bg-white px-3 py-6 z-10'>
+          <WaitngForDriver setWaitingForDriver={setWaitingForDriver} />
         </div> 
       </div>
     </div>
