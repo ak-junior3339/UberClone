@@ -1,0 +1,41 @@
+import React from 'react'
+
+const LookingForDriver = (props) => {
+  return (
+    <div>
+        <h3 className='text-2xl font-semibold mb-5'>Looking For Driver</h3>
+        <div className='flex flex-col justify-between items-center'>
+        <img className='h-40' src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=552/height=368/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9lMDAwNzljZS0yMjYzLTQ2ODMtYmM3OC1iOWUyOGZlYzM1M2QucG5n" alt="" />
+        <div className='w-full'>
+            <div className='flex gap-5 items-center p-3'>
+                <i className="ri-map-pin-3-line"></i>
+                <div>
+                    <h3 className='text-lg font-medium'>Bungalow Number 5 </h3>
+                    <p className='text-sm text-gray-600'>Daly College Campus</p>
+                </div>
+            </div>
+            <div className='flex gap-5 items-center  p-3 '>
+                <div className='flex gap-5 items-center'>
+                    <i className="ri-map-pin-4-line"></i>
+                    <div>
+                        <h3 className='text-lg font-medium'>Bungalow Number 5 </h3>
+                        <p className='text-sm text-gray-600'>Daly College Campus</p>
+                    </div>
+                </div>
+            </div>
+            <div className='flex gap-5 items-center p-3 '>
+                <div className='flex gap-5 items-center'>
+                    <i className="ri-money-rupee-circle-fill"></i>
+                    <div>
+                        <h3 className='text-lg font-medium'>₹200.00 </h3>
+                        <p className='text-sm text-gray-600'>Cash</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+  )
+}
+
+export default LookingForDriver
