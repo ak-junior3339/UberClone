@@ -5,6 +5,8 @@ import { useRef } from 'react'
 import 'remixicon/fonts/remixicon.css'
 import LocationSearchPanel from '../components/LocationSearchPanel'
 import VehiclePanel from '../components/VehiclePanel'
+import ConfirmRide from '../context/ConfirmRide'
+
 
 const Home = () => {
   const [pickup,setPickup] = useState('')
@@ -14,6 +16,8 @@ const Home = () => {
   const vehiclePanelRef = useRef(null)
   const panelRef = useRef(null)
   const panelCloseRef = useRef(null)
+  const [ConfirmRidePanel,setConfirmRidePanel] = useState(false)
+  const confirmRidePanelRef = useRef(null)
 
   const submitHandler = (e) => {
     e.preventDefault()
@@ -41,6 +45,16 @@ const Home = () => {
         {y:'100%',duration:0.5})
     }
   },[vehiclePanel])
+  useGSAP(() => {
+    if(ConfirmRidePanel){
+      gsap.to(confirmRidePanelRef.current,
+        {y:0,duration:0.5})
+    }else{
+      gsap.to(confirmRidePanelRef.current,
+        {y:'100%',duration:0.5})
+    }
+  },[ConfirmRidePanel])
+
   return (
     <div className='h-screen relative overflow-hidden'>
       <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
@@ -80,8 +94,14 @@ const Home = () => {
           <LocationSearchPanel  setPanelOpen={setPanelOpen} setVehiclePanel={setVehiclePanel}/>
         </div>
         <div ref={vehiclePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          < VehiclePanel  setVehiclePanel={setVehiclePanel}/>
+          < VehiclePanel setConfirmRidePanel={setConfirmRidePanel} setVehiclePanel={setVehiclePanel}/>
         </div>
+        <div ref={confirmRidePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
+          < ConfirmRide  setConfirmRidePanel={setConfirmRidePanel}/>
+        </div>
+        <div  className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
+          
+        </div> 
       </div>
     </div>
   )
