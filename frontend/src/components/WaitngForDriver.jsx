@@ -2,7 +2,30 @@ import React from 'react'
 
 const WaitngForDriver = () => {
   return (
-    <div>WaitngForDriver</div>
+    <div>
+        <h2 className="-p-3 text-center absolute text-xl" onClick={(props)=>{
+        props.setWaitingForDriver(false)
+        }}><i className="ri-arrow-down-wide-fill"></i></h2>
+        <div className='flex  justify-between items-center'>
+        <img className='h-16' src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=552/height=368/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9lMDAwNzljZS0yMjYzLTQ2ODMtYmM3OC1iOWUyOGZlYzM1M2QucG5n" alt="" />
+        <div className='text-right'>
+          <h2 className='text-lg font-medium '>Aishwarya Kumar Singh</h2>
+          <h4 className='text-xl font-semibold'>MP 09 XX 3339</h4>
+          <p className='text-sm text-gray-600'>Mahindra Scorpio N 4X4</p>
+        </div>
+        </div>
+        <div className='w-full'>
+            <div className='flex gap-5 items-center  p-3 '>
+                <div className='flex gap-5 items-center'>
+                    <h2 className='text-3xl font-semibld'><i className="ri-map-pin-4-line"></i></h2>
+                    <div className='ml-5'>
+                        <h3 className='text-lg font-medium'>Bungalow Number 5 </h3>
+                        <p className='text-sm text-gray-600'>Daly College Campus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
   )
 }
 
