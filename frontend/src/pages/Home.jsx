@@ -6,6 +6,7 @@ import 'remixicon/fonts/remixicon.css'
 import LocationSearchPanel from '../components/LocationSearchPanel'
 import VehiclePanel from '../components/VehiclePanel'
 import ConfirmRide from '../components/ConfirmRide'
+import LookingForDriver from '../components/LookingForDriver'
 
 
 const Home = () => {
@@ -18,6 +19,8 @@ const Home = () => {
   const panelCloseRef = useRef(null)
   const [ConfirmRidePanel,setConfirmRidePanel] = useState(false)
   const confirmRidePanelRef = useRef(null)
+  const [vehicleFound,setVehicleFound] = useState(false)
+  const vehicleFoundRef = useRef(null)
 
   const submitHandler = (e) => {
     e.preventDefault()
@@ -54,6 +57,16 @@ const Home = () => {
         {y:'100%',duration:0.5})
     }
   },[ConfirmRidePanel])
+
+  useGSAP(() => {
+    if(vehicleFound){
+      gsap.to(vehicleFoundRef.current,
+        {y:0,duration:0.5})
+    }else{
+      gsap.to(vehicleFoundRef.current,
+        {y:'100%',duration:0.5})
+    }
+  },[vehicleFound])
 
   return (
     <div className='h-screen relative overflow-hidden'>
@@ -97,10 +110,10 @@ const Home = () => {
           < VehiclePanel setConfirmRidePanel={setConfirmRidePanel} setVehiclePanel={setVehiclePanel}/>
         </div>
         <div ref={confirmRidePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          < ConfirmRide  setConfirmRidePanel={setConfirmRidePanel}/>
+          < ConfirmRide  setConfirmRidePanel={setConfirmRidePanel} setVehicleFound={setVehicleFound}/>
         </div>
-        <div  className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          
+        <div ref={vehicleFoundRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
+          <LookingForDriver />
         </div> 
       </div>
     </div>
