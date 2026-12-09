@@ -1,6 +1,7 @@
 import React from 'react'
 
-const LocationSearchPanel = () => {
+const LocationSearchPanel = (props) => {
+  // console.log(props)
   const location = [
     "Bungalow Number 1 Daly College campus, Indore",
     "Bungalow Number 2 Daly College campus, Indore",
@@ -12,8 +13,11 @@ const LocationSearchPanel = () => {
     // this is just a sample data
     
     <div>
-      {location.map(function(elem){
-        return <div className='flex gap-4 my-4 border-2 border-white p-2 rounded-xl active:border-black items-center justify-start'>
+      {location.map(function(elem,idx){
+        return <div key={idx} onClick={()=>{
+          props.setVehiclePanel(true)
+          props.setPanelOpen(false)
+        }} className='flex gap-4 my-4 border-2 border-white p-2 rounded-xl active:border-black items-center justify-start'>
           <h2 className='bg-[#eee] h-8 flex items-center justify-center w-12 rounded-full'><i className="ri-map-pin-line"></i></h2>
           <h4 className='font-medium'>{elem}</h4>
       </div>
