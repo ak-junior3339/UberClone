@@ -1,9 +1,25 @@
 // yet to make
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CaptainDetails from '../components/CaptainDetails'
+import RidePopUp from '../components/RidePopUp'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+
 
 const CaptainHome = () => {
+  const [ridePopUpPanel, setridePopUpPanel] = useState(true)
+  const ridePopUpPanelRef = useRef(null)
+
+  useGSAP(()=>{
+    if(ridePopUpPanel){
+      gsap.to(ridePopUpPanelRef.current,
+      {y:0,duration:0.5})
+    }else{
+      gsap.to(ridePopUpPanelRef.current,
+      {y:'100%',duration:0.5})
+    }
+    },[ridePopUpPanel])
   return (
     <div className='h-screen w-screen'>
       <div className='fixed p-3 top-0 flex items-center justify-between w-screen'>
@@ -17,6 +33,9 @@ const CaptainHome = () => {
         </div>
         <div className='h-2/5'>
             <CaptainDetails/>
+        </div>
+        <div ref={ridePopUpPanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
+            <RidePopUp setridePopUpPanel={setridePopUpPanel} />
         </div>
     </div>
   )
