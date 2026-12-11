@@ -35,6 +35,7 @@ const ConfirmRide = (props) => {
                 </div>
             </div>
         </div>
+        {/* //. */}
         <button onClick={()=>{
             props.setVehicleFound(true)
         }} className='mt-5 bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</button>
