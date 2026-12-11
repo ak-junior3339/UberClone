@@ -1,9 +1,24 @@
 // yet to make
 import React from 'react'
+import { Link } from 'react-router-dom'
+import CaptainDetails from '../components/CaptainDetails'
 
 const CaptainHome = () => {
   return (
-    <div>CaptainHome</div>
+    <div className='h-screen w-screen'>
+      <div className='fixed p-3 top-0 flex items-center justify-between w-screen'>
+        <img className='w-16' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="" />
+        <Link to='/captain-login' className='bg-white w-10 h-7 rounded-full fixed right-2 top-2 flex items-center justify-center'>
+            <h2 className='text-xl'><i className="ri-logout-box-line"></i></h2>
+        </Link>
+      </div>
+        <div className = 'h-3/5'>
+            <img className='h-full w-full object-cover' src="https://miro.medium.com/v2/resize:fit:1400/0*GnULEr8fnY9RudZU" alt="" />
+        </div>
+        <div className='h-2/5'>
+            <CaptainDetails/>
+        </div>
+    </div>
   )
 }
 
