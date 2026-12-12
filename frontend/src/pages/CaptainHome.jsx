@@ -5,11 +5,15 @@ import CaptainDetails from '../components/CaptainDetails'
 import RidePopUp from '../components/RidePopUp'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import ConfirmRidePopUp from '../components/ConfirmRidePopUp'
 
 
 const CaptainHome = () => {
   const [ridePopUpPanel, setridePopUpPanel] = useState(true)
+  const [ConfirmRidePopUpPanel, setConfirmRidePopUpPanel] = useState(false)
   const ridePopUpPanelRef = useRef(null)
+  const confirmRidePopUpPanelRef = useRef(null)
+
 
   useGSAP(()=>{
     if(ridePopUpPanel){
@@ -20,6 +24,17 @@ const CaptainHome = () => {
       {y:'100%',duration:0.5})
     }
     },[ridePopUpPanel])
+
+    useGSAP(()=>{
+    if(ConfirmRidePopUpPanel){
+      gsap.to(confirmRidePopUpPanelRef.current,
+      {y:0,duration:0.5})
+    }else{
+      gsap.to(confirmRidePopUpPanelRef.current,
+      {y:'100%',duration:0.5})
+    }
+    },[ConfirmRidePopUpPanel])
+
   return (
     <div className='h-screen w-screen'>
       <div className='fixed p-3 top-0 flex items-center justify-between w-screen'>
@@ -35,7 +50,10 @@ const CaptainHome = () => {
             <CaptainDetails/>
         </div>
         <div ref={ridePopUpPanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-            <RidePopUp setridePopUpPanel={setridePopUpPanel} />
+            <RidePopUp setConfirmRidePopUpPanel={setConfirmRidePopUpPanel} setridePopUpPanel={setridePopUpPanel} />
+        </div>
+        <div ref={confirmRidePopUpPanelRef} className='fixed w-full h-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
+            <ConfirmRidePopUp setConfirmRidePopUpPanel={setConfirmRidePopUpPanel}  setridePopUpPanel={setridePopUpPanel} />
         </div>
     </div>
   )
