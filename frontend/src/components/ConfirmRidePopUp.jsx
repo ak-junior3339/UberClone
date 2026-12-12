@@ -1,7 +1,11 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const ConfirmRidePopUp = (props) => {
+    const [otp, setotp] = useState("")
+    const submitHandler = (e)=>{
+        e.preventDefault()
+    }
   return (
     <div>
         <h2 className="-p-3 text-center absolute text-xl" onClick={()=>{
@@ -45,11 +49,17 @@ const ConfirmRidePopUp = (props) => {
                 </div>
             </div>
         </div>
-        {/* //. */}
-        <Link to="/captain-riding" className='mt-5 flex justify-center bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</Link>
-        <button onClick={()=>{
-            props.setConfirmRidePopUpPanel(false)
-        }} className='mt-3 bg-red-600 w-full p-2 rounded-2xl font-semibold text-white'>Cancel</button>
+        <div className='mt-6 w-[90%]'>
+            <form onSubmit={(e)=>{
+                submitHandler(e)
+            }}>
+                <input value={otp} onChange={(e)=>{setotp(e.target.value)}} type="text" placeholder='Enter OTP' className='bg-[#eee] px-6 py-4 font-mono text-lg rounded-lg w-full mt-3'  />
+                <Link to="/captain-riding" className='mt-5 flex justify-center bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</Link>
+                <button onClick={()=>{
+                    props.setConfirmRidePopUpPanel(false)
+                }} className='mt-3 bg-red-600 w-full p-2 rounded-2xl font-semibold text-white'>Cancel</button>
+            </form>
+        </div>
         </div>
     </div>
   )
