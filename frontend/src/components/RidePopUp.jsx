@@ -46,8 +46,9 @@ const RidePopUp = (props) => {
         </div>
         {/* //. */}
         <button onClick={()=>{
-            
-        }} className='mt-5 bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</button>
+            props.setConfirmRidePopUpPanel(true)
+            props.setridePopUpPanel(false)
+        }} className='mt-5 bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Accept Ride</button>
 
         <button onClick={()=>{
             props.setridePopUpPanel(false)
