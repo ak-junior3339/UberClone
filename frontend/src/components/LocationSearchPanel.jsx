@@ -1,3 +1,4 @@
+// ui complete
 import React from 'react'
 
 const LocationSearchPanel = (props) => {
