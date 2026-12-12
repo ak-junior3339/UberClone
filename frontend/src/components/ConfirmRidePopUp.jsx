@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const ConfirmRidePopUp = (props) => {
   return (
@@ -45,10 +46,7 @@ const ConfirmRidePopUp = (props) => {
             </div>
         </div>
         {/* //. */}
-        <button onClick={()=>{
-            
-        }} className='mt-5 bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</button>
-
+        <Link to="/captain-riding" className='mt-5 flex justify-center bg-green-600 w-full p-2 rounded-2xl font-semibold text-white'>Confirm Ride</Link>
         <button onClick={()=>{
             props.setConfirmRidePopUpPanel(false)
         }} className='mt-3 bg-red-600 w-full p-2 rounded-2xl font-semibold text-white'>Cancel</button>
