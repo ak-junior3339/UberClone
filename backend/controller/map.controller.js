@@ -32,3 +32,20 @@ module.exports.getDistanceTime = async (req,res,next)=>{
         })
     }
 }
+
+module.exports.getSuggetions = async (req,res,next)=>{
+    const errors = validationResult(req)
+    if (!errors.isEmpty()){
+        return res.status(400).json({error : errors.array()})
+    }
+
+    try{
+        const{input} = req.query
+        const suggetions = await mapsService.getAutoCompleteSuggestions(input)
+        res.status(200).json(suggetions);
+    }catch(error){
+        res.status(404).json({
+            message:"Internal Server Error"
+        })
+    }
+}
