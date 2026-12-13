@@ -53,3 +53,24 @@ module.exports.getDistanceTime = async (origin,destination) =>{
         throw error;
     }
 };
+
+module.exports.getAutoCompleteSuggestions = async (input) => {
+    if (!input) {
+        throw new Error('Query is required');
+    }
+
+    const apiKey = process.env.MAPTILER_API_KEY;
+    const url = `https://api.maptiler.com/geocoding/${encodeURIComponent(input)}.json?key=${apiKey}&autocomplete=true&country=in&limit=5`;
+
+    try {
+        const response = await axios.get(url);
+        if (response.data.features) {
+            return response.data.features.map(feature => feature.place_name);
+        } else {
+            throw new Error('Unable to fetch suggestions');
+        }
+    } catch (error) {
+        console.error('Autocomplete Error:', error.response?.data || error.message);
+        throw error;
+    }
+};
