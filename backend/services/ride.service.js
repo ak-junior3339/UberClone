@@ -1,5 +1,6 @@
 const rideModel = require("../models/ride.model")
 const mapService = require("../services/maps.service")
+const crypto = require("crypto")
 
 async function getFare(pickup,destination){
     if(!pickup || !destination){
@@ -38,6 +39,14 @@ async function getFare(pickup,destination){
 }
 module.exports.getFare = getFare; 
 
+function getOTP(num){
+    function generateOTP(num){
+        const otp = crypto.randomInt(Math.pow(10,num-1),Math.pow(10,num)).toString();
+        return otp
+    }
+    return generateOTP(num)
+}
+
 module.exports.createRide= async ({user,pickup,destination,vehicleType})=>{
     if(!user || !pickup || !destination || !vehicleType){
         throw new error("All Fields are required")
@@ -49,6 +58,7 @@ module.exports.createRide= async ({user,pickup,destination,vehicleType})=>{
         user,
         pickup,
         destination,
+        otp:getOTP(6),
         fare : fare[vehicleType]
     })
 
