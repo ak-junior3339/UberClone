@@ -9,6 +9,7 @@ import VehiclePanel from '../components/VehiclePanel'
 import ConfirmRide from '../components/ConfirmRide'
 import LookingForDriver from '../components/LookingForDriver'
 import WaitngForDriver from '../components/WaitngForDriver'
+import axios from 'axios'
 
 
 const Home = () => {
@@ -25,10 +26,51 @@ const Home = () => {
   const vehicleFoundRef = useRef(null)
   const [waitingForDriver,setWaitingForDriver] = useState(false)
   const waitingForDriverRef = useRef(null)
+  const [ pickupSuggestions, setPickupSuggestions ] = useState([])
+  const [ destinationSuggestions, setDestinationSuggestions ] = useState([])
+  const [ activeField, setActiveField ] = useState(null)
 
   const submitHandler = (e) => {
     e.preventDefault()
   } 
+
+  const handlePickupChange = async(e)=>{
+    const input = e.target.value
+    setPickup(input)
+    if (input.trim().length < 3) {
+      setPickupSuggestions([])
+      return
+    }
+
+    try{
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/maps/get-suggetions`,{
+        params:{input},
+        headers: {Authorization: `Bearer ${localStorage.getItem('token')}`}
+      })
+      setPickupSuggestions(response.data)
+    }catch(err){
+      // handle err
+    }
+  }
+
+  const handleDestinationChange = async(e)=>{
+    const input = e.target.value
+    setDestination(input)
+    if (input.trim().length < 3) {
+      setDestinationSuggestions([])
+      return
+    }
+
+    try{
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/maps/get-suggetions`,{
+        params:{input},
+        headers: {Authorization: `Bearer ${localStorage.getItem('token')}`}
+      })
+      setDestinationSuggestions(response.data)
+    }catch(err){
+      // handle err
+    }
+  }
 
   useGSAP(() => {
     if(panelOpen){
@@ -101,16 +143,22 @@ const Home = () => {
           }} >
             <div className='line absolute h-16 w-1 top-[45%] left-[10%] bg-gray-600 rounded-full'></div>
             <input 
-            onClick={() => setPanelOpen(true)}
+            onClick={() => {
+              setPanelOpen(true),
+              setActiveField('pickup')
+            }}
             value = {pickup}
-            onChange={(e) => setPickup(e.target.value)}
+            onChange={handlePickupChange}
             className='bg-[#eee] px-8 py-2 text-lg rounded-lg w-full mt-5' 
             type="text" 
             placeholder='Enter Pickup Location' />
             <input 
-            onClick={() => setPanelOpen(true)}
+            onClick={() => {
+              setPanelOpen(true),
+              setActiveField('destination')
+            }}
             value = {destination}
-            onChange={(e) => setDestination(e.target.value)}
+            onChange={handleDestinationChange}
             className='bg-[#eee] px-8 py-2 text-lg rounded-lg w-full mt-3' 
             type="text" 
             placeholder='Enter Drop Location' />
@@ -118,7 +166,14 @@ const Home = () => {
           </form>
         </div>
         <div ref={panelRef} className='bg-white h-0'> 
-          <LocationSearchPanel  setPanelOpen={setPanelOpen} setVehiclePanel={setVehiclePanel}/>
+          <LocationSearchPanel  
+            setPanelOpen={setPanelOpen} 
+            setVehiclePanel={setVehiclePanel}
+            setPickup={setPickup}
+            setDestination={setDestination}
+            activeField={activeField}
+            suggestions = {activeField==='pickup' ? pickupSuggestions : destinationSuggestions}
+          />
         </div>
         <div ref={vehiclePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
           < VehiclePanel setConfirmRidePanel={setConfirmRidePanel} setVehiclePanel={setVehiclePanel}/>
