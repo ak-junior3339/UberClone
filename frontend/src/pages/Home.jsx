@@ -29,6 +29,8 @@ const Home = () => {
   const [ pickupSuggestions, setPickupSuggestions ] = useState([])
   const [ destinationSuggestions, setDestinationSuggestions ] = useState([])
   const [ activeField, setActiveField ] = useState(null)
+  const [fare, setFare] = useState({})
+  const [vehicleType, setVehicleType] = useState(null)
 
   const submitHandler = (e) => {
     e.preventDefault()
@@ -124,6 +126,16 @@ const Home = () => {
     }
   },[waitingForDriver])
 
+  async function findTrip(){
+    setVehiclePanel(true)
+    setPanelOpen(false)
+    const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/rides/get-fare`,{
+      params:{pickup,destination},
+      headers:{Authorization: `Bearer ${localStorage.getItem('token')}`}
+    })
+    setFare(response.data)
+  }
+
   return (
     <div className='h-screen relative overflow-hidden'>
       <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
@@ -131,7 +143,7 @@ const Home = () => {
         <img className='h-full w-full object-cover' src='https://miro.medium.com/v2/resize:fit:1400/0*GnULEr8fnY9RudZU'/>
       </div>
       <div className='flex flex-col justify-end h-screen absolute top-0 w-full'>
-        <div className='h-[30%] p-6 bg-white relative '>
+        <div className='h-[40%] p-6 bg-white relative '>
           <h5 ref={panelCloseRef} onClick={()=>{
             setPanelOpen(false)
           }} className='absolute top-3 opacity-0 right-3 text-3xl'>
@@ -141,7 +153,7 @@ const Home = () => {
           <form onSubmit={(e) => {
             submitHandler(e)
           }} >
-            <div className='line absolute h-16 w-1 top-[45%] left-[10%] bg-gray-600 rounded-full'></div>
+            <div className='line absolute h-16 w-1 top-[37%] left-[10%] bg-gray-600 rounded-full'></div>
             <input 
             onClick={() => {
               setPanelOpen(true),
@@ -161,9 +173,14 @@ const Home = () => {
             onChange={handleDestinationChange}
             className='bg-[#eee] px-8 py-2 text-lg rounded-lg w-full mt-3' 
             type="text" 
-            placeholder='Enter Drop Location' />
-            {/* <button>Find Trip</button> */}
+            placeholder='Enter Drop Location' />    
           </form>
+          <button 
+            onClick={findTrip}
+            className='w-full bg-black text-white flex items-center justify-center p-2 mt-5 rounded-full'
+          >
+            Find Trip
+          </button>
         </div>
         <div ref={panelRef} className='bg-white h-0'> 
           <LocationSearchPanel  
@@ -176,7 +193,12 @@ const Home = () => {
           />
         </div>
         <div ref={vehiclePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          < VehiclePanel setConfirmRidePanel={setConfirmRidePanel} setVehiclePanel={setVehiclePanel}/>
+          < VehiclePanel 
+            fare={fare}
+            selectVehicle={setVehicleType}
+            setConfirmRidePanel={setConfirmRidePanel} 
+            setVehiclePanel={setVehiclePanel}
+          />
         </div>
         <div ref={confirmRidePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
           < ConfirmRide  setConfirmRidePanel={setConfirmRidePanel} setVehicleFound={setVehicleFound}/>
