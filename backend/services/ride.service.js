@@ -4,7 +4,7 @@ const crypto = require("crypto")
 
 async function getFare(pickup,destination){
     if(!pickup || !destination){
-        throw new error("Pickup and Destination are required!")
+        throw new Error("Pickup and Destination are required!")
     }
     const distanceTime =await mapService.getDistanceTime(pickup,destination);
 
@@ -29,9 +29,9 @@ async function getFare(pickup,destination){
     console.log(distanceTime)
 
     const fare = {
-        auto : baseFare.auto + ((distanceTime.distance.value/1000) * perKmRate.auto) + ((distanceTime.duration.value/60)*perMinuteRate.auto), 
-        car : baseFare.car + ((distanceTime.distance.value/1000) * perKmRate.car) + ((distanceTime.duration.value/60)*perMinuteRate.car), 
-        moto : baseFare.moto + ((distanceTime.distance.value/1000) * perKmRate.moto) + ((distanceTime.duration.value/60)*perMinuteRate.moto) 
+        auto : Math.round(baseFare.auto + ((distanceTime.distance.value/1000) * perKmRate.auto) + ((distanceTime.duration.value/60)*perMinuteRate.auto)), 
+        car : Math.round(baseFare.car + ((distanceTime.distance.value/1000) * perKmRate.car) + ((distanceTime.duration.value/60)*perMinuteRate.car)), 
+        moto : Math.round(baseFare.moto + ((distanceTime.distance.value/1000) * perKmRate.moto) + ((distanceTime.duration.value/60)*perMinuteRate.moto)) 
 
     }
 
