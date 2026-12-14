@@ -136,6 +136,18 @@ const Home = () => {
     setFare(response.data)
   }
 
+  async function createRide(){
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/rides/create`, {
+            pickup,
+            destination,
+            vehicleType
+        }, {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+    })
+  }
+
   return (
     <div className='h-screen relative overflow-hidden'>
       <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
@@ -201,7 +213,15 @@ const Home = () => {
           />
         </div>
         <div ref={confirmRidePanelRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          < ConfirmRide  setConfirmRidePanel={setConfirmRidePanel} setVehicleFound={setVehicleFound}/>
+          < ConfirmRide  
+            createRide={createRide}
+            fare={fare}
+            pickup={pickup}
+            destination={destination}
+            vehicleType={vehicleType}
+            
+            setConfirmRidePanel={setConfirmRidePanel} setVehicleFound={setVehicleFound}
+          />
         </div>
         <div ref={vehicleFoundRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
           <LookingForDriver />
