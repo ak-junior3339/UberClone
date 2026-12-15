@@ -146,6 +146,8 @@ const Home = () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
     })
+
+    // console.log(response)
   }
 
   return (
@@ -224,7 +226,12 @@ const Home = () => {
           />
         </div>
         <div ref={vehicleFoundRef} className='fixed w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          <LookingForDriver />
+          <LookingForDriver 
+            fare={fare}
+            pickup={pickup}
+            destination={destination}
+            vehicleType={vehicleType}
+          />
         </div> 
         <div ref={waitingForDriverRef} className='fixed w-full bottom-0 bg-white px-3 py-6 z-10'>
           <WaitngForDriver setWaitingForDriver={setWaitingForDriver} />
