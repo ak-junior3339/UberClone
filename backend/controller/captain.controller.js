@@ -81,7 +81,7 @@ async function loginCaptain(req,res){
 
 async function captainProfile(req,res){
     return res.status(200).json({
-        captian : req.captain
+        captain : req.captain
     })
 }
 
