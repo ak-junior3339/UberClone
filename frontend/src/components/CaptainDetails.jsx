@@ -1,13 +1,18 @@
-import React from 'react'
-
+import React,{useContext} from 'react'
+import  {CaptainDataContext} from '../context/CaptainContext'
 const CaptainDetails = () => {
+  const {captain} = useContext(CaptainDataContext)  
+  if (!captain) {
+    return <div className="p-5 text-center text-gray-500">Loading captain details...</div>;
+  }
+
   return (
     <div>
         <div>
               <div className='flex items-center justify-between p-5'>
                 <div className='flex items-center justify-start gap-3'>
                   <img className='h-18 w-18 p-2 rounded-full object-cover' src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTgBxxXATZpjUJoDCQbKsw3D43i1PKhUphboiBs2Fpwuj1eYtQjPdV5hFq&s=10" alt="" />
-                  <h4 className='text-xl font-medium'>Aishwarya Kumar Singh</h4>
+                  <h4 className='text-xl font-medium captitalize'>{captain.fullname.firstname + " " + captain.fullname.lastname}</h4>
                 </div>
                 <div>
                   <h4 className='text-xl font-semibold'>₹300.00</h4>
