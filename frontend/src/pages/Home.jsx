@@ -1,5 +1,5 @@
 // ui complete
-import React,{useState} from 'react'
+import React,{useEffect, useState} from 'react'
 import {useGSAP} from '@gsap/react'
 import gsap from 'gsap'
 import { useRef } from 'react'
@@ -10,6 +10,10 @@ import ConfirmRide from '../components/ConfirmRide'
 import LookingForDriver from '../components/LookingForDriver'
 import WaitngForDriver from '../components/WaitngForDriver'
 import axios from 'axios'
+import {UserDataContext} from "../context/UserContext"
+import { SocketContext } from '../context/SocketContext'
+import { useContext } from 'react'
+
 
 
 const Home = () => {
@@ -31,6 +35,17 @@ const Home = () => {
   const [ activeField, setActiveField ] = useState(null)
   const [fare, setFare] = useState({})
   const [vehicleType, setVehicleType] = useState(null)
+  const {user} = useContext(UserDataContext)
+  const {socket} = useContext(SocketContext)
+
+  useEffect(() => {
+    // console.log(user)
+    if (!user?._id) return; 
+    socket.emit("join", { 
+      userType: "user", 
+      userId: user._id 
+  });
+  }, [user, socket]);
 
   const submitHandler = (e) => {
     e.preventDefault()
