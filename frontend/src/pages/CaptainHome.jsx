@@ -6,6 +6,10 @@ import RidePopUp from '../components/RidePopUp'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import ConfirmRidePopUp from '../components/ConfirmRidePopUp'
+import { CaptainDataContext } from '../context/CaptainContext'
+import { SocketContext } from '../context/SocketContext'
+import { useContext } from 'react'
+import { useEffect } from 'react'
 
 
 const CaptainHome = () => {
@@ -13,7 +17,16 @@ const CaptainHome = () => {
   const [ConfirmRidePopUpPanel, setConfirmRidePopUpPanel] = useState(false)
   const ridePopUpPanelRef = useRef(null)
   const confirmRidePopUpPanelRef = useRef(null)
+  const {captain} = useContext(CaptainDataContext)
+  const {socket} = useContext(SocketContext)
 
+  useEffect(()=>{
+    // console.log(captain)
+    socket.emit("join",{
+      userId:captain._id,
+      userType:"captain"
+    })
+  },[captain,socket])
 
   useGSAP(()=>{
     if(ridePopUpPanel){
