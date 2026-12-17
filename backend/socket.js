@@ -38,15 +38,17 @@ function intializeSocket(server){
             }
         });
 
-        socket.on('update-location-captain',async (data)=>{
-            const {userId,location} = data
-            if (!location || !location.ltd || !location.lng){
-                return socket.emit('error',{message : "Invalid Location Data"})
+        socket.on('update-location-captain', async (data) => {
+            const { userId, location } = data;
+
+            if (!location || location.ltd == null || location.lng == null) {
+                return socket.emit('error', { message: "please pass a valid location" });
             }
-            await captainModel.findByIdAndUpdate(userId,{
-                location:{
-                    ltd:location.ltd,
-                    lng:location.lng
+
+            await captainModel.findByIdAndUpdate(userId, {
+                location: {
+                    type: 'Point',
+                    coordinates: [location.lng, location.ltd]
                 }
             });
         });
@@ -58,7 +60,7 @@ function intializeSocket(server){
 }
 
 const sendMessageToSocketId = (socketId,messageObject)=>{
-    console.log(messageObject);
+    // console.log(messageObject);
     if(io){
         io.to(socketId).emit(messageObject.event,messageObject.data)
     }else{
