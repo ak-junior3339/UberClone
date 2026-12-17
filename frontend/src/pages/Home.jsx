@@ -51,6 +51,13 @@ const Home = () => {
     e.preventDefault()
   } 
 
+  socket.on('ride-confirmed',(ride)=>{
+    // console.log(ride)
+    setVehicleFound(false)
+    setVehiclePanel(false)
+    setWaitingForDriver(true)
+  })
+
   const handlePickupChange = async(e)=>{
     const input = e.target.value
     setPickup(input)
