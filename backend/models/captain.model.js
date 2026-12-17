@@ -55,12 +55,15 @@ const captainSchema = new mongoose.Schema({
             enum : ['Car','MotorCycle','Auto']
         }
     },
-    location : {
-        ltd : {
-            type : Number
+    location: {
+        type: {
+            type: String,
+            enum: ['Point'],
+            default: 'Point'
         },
-        lng : {
-            type : Number
+        coordinates: {
+            type: [Number], // Always [longitude, latitude]
+            default: [0, 0]
         }
     }
 })
