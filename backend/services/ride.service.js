@@ -64,3 +64,21 @@ module.exports.createRide= async ({user,pickup,destination,vehicleType})=>{
 
     return ride
 };
+
+module.exports.confirmRide = async({rideId,captain})=>{
+    if (!rideId) {
+        throw new Error('Ride id is required');
+    }
+    const ride = await rideModel.findByIdAndUpdate(rideId,{
+        status : "accepted",
+        captain: captain._id
+    }, { new: true })
+        .populate('user')
+        .populate('captain')
+        .select('+otp')
+
+    if (!ride) {
+        throw new Error('Ride not found');
+    }
+    return ride
+}
