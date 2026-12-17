@@ -1,4 +1,6 @@
-const axios = require('axios')
+const axios = require('axios');
+const { listIndexes } = require('../models/user.model');
+const captainModel = require('../models/captain.model')
 
 module.exports.getAddressCoordinate = async (address) => {
     const apiKey = process.env.MAPTILER_API_KEY;
@@ -73,4 +75,17 @@ module.exports.getAutoCompleteSuggestions = async (input) => {
         console.error('Autocomplete Error:', error.response?.data || error.message);
         throw error;
     }
+};
+
+module.exports.getCaptainsInRadius = async (ltd, lng, radius) => {
+  // radius in km -> radians using Earth's radius (6371 km)
+  const captains = await captainModel.find({
+    location: {
+      $geoWithin: {
+        $centerSphere: [[lng, ltd], radius / 6371],
+      },
+    },
+  });
+
+  return captains;
 };
