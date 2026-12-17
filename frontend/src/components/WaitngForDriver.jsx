@@ -2,10 +2,10 @@ import React from 'react'
 
 const WaitngForDriver = () => {
   return (
-    <div>
-        <h2 className="-p-3 text-center absolute text-xl" onClick={(props)=>{
+    <div className='h-1/2'>
+        {/* <h2 className="-p-3 text-center absolute text-xl" onClick={(props)=>{
         props.setWaitingForDriver(false)
-        }}><i className="ri-arrow-down-wide-fill"></i></h2>
+        }}><i className="ri-arrow-down-wide-fill"></i></h2> */}
         <div className='flex  justify-between items-center'>
         <img className='h-16' src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=552/height=368/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9lMDAwNzljZS0yMjYzLTQ2ODMtYmM3OC1iOWUyOGZlYzM1M2QucG5n" alt="" />
         <div className='text-right'>
