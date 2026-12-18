@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 const CaptainLogout = () => {
     const navigate = useNavigate()
     const token = localStorage.getItem('token')
-    const response = axios.get(`${import.meta.env.VITE_BACKEND_URL}/captain/logout`, {
+    const response = axios.get(`${import.meta.env.VITE_BASE_URL}/captain/logout`, {
         headers: {
             Authorization: `Bearer ${token}`
         }
