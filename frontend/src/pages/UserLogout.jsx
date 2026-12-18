@@ -7,7 +7,7 @@ const UserLogout = () => {
     const navigate = useNavigate()
     const token = localStorage.getItem('token')
 
-    const response = axios.get(`${import.meta.env.VITE_BACKEND_URL}/user/logout`, {
+    const response = axios.get(`${import.meta.env.VITE_BASE_URL}/user/logout`, {
         headers: {
             Authorization: `Bearer ${token}`
         }
