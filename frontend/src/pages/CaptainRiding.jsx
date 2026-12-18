@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom'
 import FinishRide from '../components/FinishRide'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { useLocation } from 'react-router-dom'
 
 const CaptainRiding = () => {
     const [finishRidePanel, setfinishRidePanel] = useState(false)
     const finishRidePanelRef = useRef(null)
+    const location = useLocation()
+    const rideData  = location.state?.ride
 
     useGSAP(()=>{
     if(finishRidePanel){
@@ -36,10 +39,14 @@ const CaptainRiding = () => {
                 <i className=" text-3xl ri-arrow-up-wide-fill"></i>
             </h2>
             <h4 className='text-xl p-2 font-semibold'>4 KM Away</h4>
-            <button className='bg-green-600 text-white font-semibold rounded-lg p-5 px-10'>Complete Ride</button>
+            <button onClick={()=>{
+              setfinishRidePanel(true)
+            }} className='bg-green-600 text-white font-semibold rounded-lg p-5 px-10'>Complete Ride</button>
         </div>
         <div ref={finishRidePanelRef} className='fixed h-full w-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-          <FinishRide setfinishRidePanel={setfinishRidePanel} />
+          <FinishRide 
+          ride={rideData}
+          setfinishRidePanel={setfinishRidePanel} />
         </div>
     </div>
   )
