@@ -13,6 +13,8 @@ import axios from 'axios'
 import {UserDataContext} from "../context/UserContext"
 import { SocketContext } from '../context/SocketContext'
 import { useContext } from 'react'
+import { useNavigate } from 'react-router-dom'
+import LiveTracking from '../components/LiveTracking'
 
 
 
@@ -37,6 +39,8 @@ const Home = () => {
   const [vehicleType, setVehicleType] = useState(null)
   const {user} = useContext(UserDataContext)
   const {socket} = useContext(SocketContext)
+  const [ride, setRide] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     // console.log(user)
@@ -52,12 +56,17 @@ const Home = () => {
   } 
 
   socket.on('ride-confirmed',(ride)=>{
-    // console.log(ride)
     setVehicleFound(false)
     setVehiclePanel(false)
     setWaitingForDriver(true)
+    setRide(ride)
   })
 
+  socket.on('ride-started',(ride)=>{
+      console.log("ride")
+      setWaitingForDriver(false)
+      navigate('/riding', { state: { ride, vehicleType } })
+  })
   const handlePickupChange = async(e)=>{
     const input = e.target.value
     setPickup(input)
@@ -176,6 +185,7 @@ const Home = () => {
     <div className='h-screen relative overflow-hidden'>
       <img className='w-17 absolute left-3 top-3' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Uber_logo_2018.svg/1280px-Uber_logo_2018.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="UberLogo" />
       <div className='w-screen h-screen '>
+        {/* <LiveTracking/> */}
         <img className='h-full w-full object-cover' src='https://miro.medium.com/v2/resize:fit:1400/0*GnULEr8fnY9RudZU'/>
       </div>
       <div className='flex flex-col justify-end h-screen absolute top-0 w-full'>
@@ -256,7 +266,11 @@ const Home = () => {
           />
         </div> 
         <div ref={waitingForDriverRef} className='fixed w-full bottom-0 bg-white px-3 py-6 z-10'>
-          <WaitngForDriver setWaitingForDriver={setWaitingForDriver} />
+          <WaitngForDriver 
+            ride={ride}
+            vehicleType={vehicleType}
+            setWaitingForDriver={setWaitingForDriver}
+          />
         </div> 
       </div>
     </div>
