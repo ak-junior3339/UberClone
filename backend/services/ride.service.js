@@ -82,3 +82,57 @@ module.exports.confirmRide = async({rideId,captain})=>{
     }
     return ride
 }
+
+module.exports.startRide = async ({ rideId, otp, captain }) => {
+    if (!rideId || !otp) {
+        throw new Error('Ride id and OTP are required');
+    }
+
+    const ride = await rideModel.findOne({
+        _id: rideId
+    }).populate('user').populate('captain').select('+otp');
+
+    if (!ride) {
+        throw new Error('Ride not found');
+    }
+
+    if (ride.status !== 'accepted') {
+        throw new Error('Ride not accepted');
+    }
+
+    if (ride.otp !== otp) {
+        throw new Error('Invalid OTP');
+    }
+
+    const updatedRide = await rideModel.findOneAndUpdate(
+        { _id: rideId },
+        { status: 'ongoing' },
+        { returnDocument: 'after' }
+    ).populate('user').populate('captain');
+
+    return updatedRide;
+};
+
+module.exports.endRide = async({rideId})=>{
+    if(!rideId){
+        throw new Error("Ride ID is required")
+    }
+    const ride = await rideModel.findOne({
+        _id: rideId
+    }).populate('user').populate('captain').select('+otp');
+
+    if (!ride){
+        throw new Error("Cannot find a ride with this ride ID")
+    }
+     if (ride.status !== 'ongoing') {
+        throw new Error('Ride not started');
+    }
+
+    const updatedRide = await rideModel.findOneAndUpdate(
+        { _id: rideId },
+        { status: 'completed' },
+        { returnDocument: 'after' }
+    ).populate('user').populate('captain');
+
+    return updatedRide;
+}
