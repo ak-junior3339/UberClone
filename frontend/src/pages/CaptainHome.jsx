@@ -115,7 +115,10 @@ const CaptainHome = () => {
             />
         </div>
         <div ref={confirmRidePopUpPanelRef} className='fixed w-full h-full bottom-0 translate-y-full bg-white px-3 py-6 z-10'>
-            <ConfirmRidePopUp setConfirmRidePopUpPanel={setConfirmRidePopUpPanel}  setridePopUpPanel={setridePopUpPanel} />
+            <ConfirmRidePopUp 
+            ride={ride}
+            setConfirmRidePopUpPanel={setConfirmRidePopUpPanel}  setridePopUpPanel={setridePopUpPanel} 
+            />
         </div>
     </div>
   )
