@@ -26,4 +26,17 @@ router.post('/confirm',
     body('rideId').isMongoId().withMessage('Invalid ride id'),
     rideController.confirmRide
 )
+
+router.get('/start-ride',
+    authMiddleware.authCaptain,
+    query('rideId').isMongoId().withMessage("Enter valid ride ID"),
+    query('otp').isString().isLength({min:6,max:6}).withMessage("Enter valid ride ID"),
+    rideController.startRide
+)
+
+router.get('/end-ride',
+    authMiddleware.authCaptain,
+    query('rideId').isMongoId().withMessage("Enter valid ride ID"), 
+    rideController.endRide
+)
 module.exports = router
