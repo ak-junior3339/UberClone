@@ -1,6 +1,7 @@
 const { validationResult } = require("express-validator")
 const captainModel = require("../models/captain.model")
 const captainService = require("../services/captain.service")
+const blackListTokenModel = require("../models/blackListToken.model")
 
 async function registerCaptain(req,res){
     const error = validationResult(req)
@@ -63,7 +64,7 @@ async function loginCaptain(req,res){
     const isValidCaptain = await captain.comparePasswords(password)
 
     if(!isValidCaptain){
-        return res.status(401).jsin({
+        return res.status(401).json({
             message : "Credentials Do not Match"
         })
     }
