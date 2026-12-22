@@ -50,7 +50,7 @@ async function logInUser(req,res){
             message : "Unauthorized, User Dosen't Exsists"
         })
     }
-    const isValidUser = user.comparePassword(password)
+    const isValidUser = await user.comparePassword(password)
 
     if(!isValidUser){
         return res.status(401).json({
