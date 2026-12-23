@@ -16,7 +16,7 @@ async function registerCaptain(req,res){
     const isCaptainAlreadyExsists = await captainModel.findOne({email})
     if(isCaptainAlreadyExsists){
         return res.status(400).json({
-            message : "Captain Already Exsists"
+            message : "Captain Already Exsists."
         })
     }
     const hashedPassword = await captainModel.hashPassword(password)
