@@ -125,7 +125,7 @@ module.exports.endRide = async({rideId})=>{
         throw new Error("Cannot find a ride with this ride ID")
     }
      if (ride.status !== 'ongoing') {
-        throw new Error('Ride not started');
+        throw new Error('Ride not started ');
     }
 
     const updatedRide = await rideModel.findOneAndUpdate(
