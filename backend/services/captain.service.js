@@ -2,7 +2,7 @@ const captainModel = require("../models/captain.model")
 
 async function createCaptain({firstname,lastname,email,password,color, plate, capacity, vehicleType}){
     if (!firstname || !email || !password || !color || !plate || !capacity || !vehicleType) {
-        throw new Error('All fields are required');
+        throw new Error('All fields are required ');
     }
 
     const captain = await captainModel.create({
