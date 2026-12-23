@@ -28,7 +28,7 @@ module.exports.getDistanceTime = async (req,res,next)=>{
         res.status(200).json(distanceTime);
     }catch(error){
         res.status(404).json({
-            message:"Internal Server Error"
+            message:"Internal Server Error."
         })
     }
 }
