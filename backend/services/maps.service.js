@@ -72,7 +72,7 @@ module.exports.getAutoCompleteSuggestions = async (input) => {
             throw new Error('Unable to fetch suggestions');
         }
     } catch (error) {
-        console.error('Autocomplete Error:', error.response?.data || error.message);
+        console.error('Autocomplete Error :', error.response?.data || error.message);
         throw error;
     }
 };
